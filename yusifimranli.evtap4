@@ -1,0 +1,72 @@
+namespace ComplexCalculator
+{
+    public partial class Form1 : Form
+    {
+        double first, second, result;
+        string operation = "";
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void number_Click(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+
+            if (textBox1.Text == "0")
+                textBox1.Text = btn.Text;
+            else
+                textBox1.Text += btn.Text;
+        }
+
+        private void buttonC_Click(object sender, EventArgs e)
+        {
+            textBox1.Text = "0";
+            first = second = result = 0;
+            operation = "";
+        }
+
+        private void buttonCE_Click(object sender, EventArgs e)
+        {
+            textBox1.Text = "0";
+        }
+
+        private void operator_Click(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            first = double.Parse(textBox1.Text);
+            operation = btn.Text;
+            textBox1.Text = "0";
+        }
+
+        private void buttonEqual_Click(object sender, EventArgs e)
+        {
+
+            second = double.Parse(textBox1.Text);
+
+            if (operation == "+")
+                result = first + second;
+            else if (operation == "-")
+                result = first - second;
+            else if (operation == "x" || operation == "*")
+                result = first * second;
+            else if (operation == "/")
+            {
+                if (second != 0)
+                    result = first / second;
+                else
+                {
+                    MessageBox.Show("Cannot divide by zero!", "Error");
+                    return;
+                }
+            }
+            else if (operation == "%")
+                result = (first * second) / 100;
+            else if (operation == "Sq")
+                result = first * first;
+
+            textBox1.Text = result.ToString();
+
+        }
+    }
+}
